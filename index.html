@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plugga Historia - Prov 7-8</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Historia Prov 7-8</h1>
+        <p class="subtitle">Wienkongressen till Första Varldskriget</p>
+        <nav>
+            <button class="nav-btn active" data-section="flashcards">Flashcards</button>
+            <button class="nav-btn" data-section="quiz">Quiz</button>
+            <button class="nav-btn" data-section="timeline">Tidslinje</button>
+            <button class="nav-btn" data-section="concepts">Begrepp</button>
+            <button class="nav-btn" data-section="connections">Kopplingar</button>
+            <button class="nav-btn" data-section="summary">Sammanfattning</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- FLASHCARDS SECTION -->
+        <section id="flashcards" class="section active">
+            <div class="section-header">
+                <h2>Flashcards</h2>
+                <div class="flashcard-controls">
+                    <label for="category-filter">Kategori:</label>
+                    <select id="category-filter">
+                        <option value="all">Alla</option>
+                        <option value="ideologier">Politiska ideologier</option>
+                        <option value="nationalism">Nationalism</option>
+                        <option value="sverige">Sverige</option>
+                        <option value="kvinnor">Kvinnor & jamstalldhet</option>
+                        <option value="minoriteter">Minoriteter</option>
+                        <option value="imperialism">Imperialism</option>
+                        <option value="ww1">Forsta varldskriget</option>
+                        <option value="ryssland">Ryska revolutionen</option>
+                        <option value="industri">Industrialisering</option>
+                        <option value="demokrati">Demokrati</option>
+                    </select>
+                    <button id="shuffle-btn" class="control-btn">Blanda</button>
+                </div>
+            </div>
+            <div class="flashcard-container">
+                <div class="progress-info">
+                    <span id="card-counter">1 / 1</span>
+                    <span id="cards-known">Kan: 0</span>
+                </div>
+                <div class="flashcard" id="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <p id="card-front-text"></p>
+                        </div>
+                        <div class="flashcard-back">
+                            <p id="card-back-text"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-buttons">
+                    <button id="prev-card" class="card-nav-btn">&larr; Foregaende</button>
+                    <button id="flip-card" class="card-nav-btn flip-btn">Vand kort</button>
+                    <button id="next-card" class="card-nav-btn">Nasta &rarr;</button>
+                </div>
+                <div class="flashcard-rating">
+                    <button class="rating-btn wrong" id="mark-wrong">Kan inte</button>
+                    <button class="rating-btn correct" id="mark-correct">Kan!</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ SECTION -->
+        <section id="quiz" class="section">
+            <div class="section-header">
+                <h2>Quiz</h2>
+                <div class="quiz-controls">
+                    <label for="quiz-category">Kategori:</label>
+                    <select id="quiz-category">
+                        <option value="all">Alla fragor</option>
+                        <option value="ideologier">Politiska ideologier</option>
+                        <option value="nationalism">Nationalism</option>
+                        <option value="sverige">Sverige</option>
+                        <option value="kvinnor">Kvinnor & jamstalldhet</option>
+                        <option value="minoriteter">Minoriteter</option>
+                        <option value="imperialism">Imperialism</option>
+                        <option value="ww1">Forsta varldskriget</option>
+                        <option value="ryssland">Ryska revolutionen</option>
+                        <option value="industri">Industrialisering</option>
+                        <option value="demokrati">Demokrati</option>
+                    </select>
+                    <button id="start-quiz" class="control-btn">Starta quiz (10 fragor)</button>
+                    <button id="start-quiz-all" class="control-btn">Alla fragor</button>
+                </div>
+            </div>
+            <div id="quiz-container" class="quiz-container">
+                <div id="quiz-start-screen">
+                    <p>Valj kategori och klicka "Starta quiz" for att borja!</p>
+                </div>
+                <div id="quiz-question-screen" style="display:none;">
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+                    </div>
+                    <p class="quiz-counter" id="quiz-counter"></p>
+                    <h3 id="quiz-question"></h3>
+                    <div id="quiz-options" class="quiz-options"></div>
+                    <button id="quiz-next" class="control-btn" style="display:none;">Nasta fraga</button>
+                </div>
+                <div id="quiz-result-screen" style="display:none;">
+                    <h3>Resultat</h3>
+                    <div class="result-circle" id="result-circle">
+                        <span id="result-score">0%</span>
+                    </div>
+                    <p id="result-text"></p>
+                    <div id="result-details"></div>
+                    <button id="quiz-restart" class="control-btn">Gör om quiz</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIMELINE SECTION -->
+        <section id="timeline" class="section">
+            <div class="section-header">
+                <h2>Tidslinje</h2>
+                <p>Viktiga handelser fran 1776 till 1922</p>
+            </div>
+            <div class="timeline-container" id="timeline-container"></div>
+        </section>
+
+        <!-- CONCEPTS SECTION -->
+        <section id="concepts" class="section">
+            <div class="section-header">
+                <h2>Viktiga Begrepp</h2>
+                <input type="text" id="concept-search" placeholder="Sok begrepp...">
+            </div>
+            <div class="concepts-grid" id="concepts-grid"></div>
+        </section>
+
+        <!-- CONNECTIONS SECTION -->
+        <section id="connections" class="section">
+            <div class="section-header">
+                <h2>Kopplingar & Jamforelser</h2>
+                <p>Forstå sambanden mellan ideologier, handelser och utvecklingar</p>
+            </div>
+            <div class="connections-container" id="connections-container"></div>
+        </section>
+
+        <!-- SUMMARY SECTION -->
+        <section id="summary" class="section">
+            <div class="section-header">
+                <h2>Sammanfattning per tema</h2>
+            </div>
+            <div class="summary-container" id="summary-container"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Plugghemsida for Historia Prov 7-8 | Lycka till!</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
